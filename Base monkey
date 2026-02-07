@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+/**
+ * @title MonkeyToken
+ * @dev First Monkey on Base - A standard ERC20 token implementation
+ */
+contract MonkeyToken is ERC20, ERC20Burnable, Ownable {
+    
+    // Initial supply: 1,000,000,000 MONKEY
+    // The decimals are handled automatically (18 by default)
+    constructor(address initialOwner) 
+        ERC20("Monkey", "MONKEY") 
+        Ownable(initialOwner) 
+    {
+        _mint(initialOwner, 1000000000 * 10**decimals());
+    }
+
+    /**
+     * @dev Allows the owner to mint more tokens if the project expands.
+     * Remove this function if you want a fixed capped supply.
+     */
+    function mint(address to, uint256 amount) public onlyOwner {
+        _mint(to, amount);
+    }
+}
